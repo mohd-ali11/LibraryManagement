@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LibraTrack — Library Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo">📚</span>
+        <div>
+          <h1>LibraTrack</h1>
+          <p>Library Manager</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span>🏠</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="books">
+          <span>📖</span> Books
+        </button>
+        <button class="nav-item" data-view="members">
+          <span>👤</span> Members
+        </button>
+        <button class="nav-item" data-view="loans">
+          <span>🔄</span> Issue / Return
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="seedBtn" class="ghost-btn">Load sample data</button>
+        <button id="resetBtn" class="ghost-btn danger">Reset all data</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <h2 id="viewTitle">Dashboard</h2>
+        <div class="topbar-actions">
+          <input id="globalSearch" type="search" placeholder="Search books or members…" />
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section id="view-dashboard" class="view active">
+        <div class="stats">
+          <div class="stat-card">
+            <span class="stat-icon">📖</span>
+            <div><h3 id="statBooks">0</h3><p>Total Books</p></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">✅</span>
+            <div><h3 id="statAvailable">0</h3><p>Available Copies</p></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">👤</span>
+            <div><h3 id="statMembers">0</h3><p>Members</p></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">⏰</span>
+            <div><h3 id="statOverdue">0</h3><p>Overdue Loans</p></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Recent Activity</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th></tr>
+            </thead>
+            <tbody id="recentLoans"></tbody>
+          </table>
+          <p class="empty" id="recentEmpty">No activity yet. Issue a book to get started.</p>
+        </div>
+      </section>
+
+      <!-- Books -->
+      <section id="view-books" class="view">
+        <div class="view-header">
+          <button class="primary-btn" id="addBookBtn">+ Add Book</button>
+        </div>
+        <div class="panel">
+          <table class="data-table">
+            <thead>
+              <tr><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th>Copies</th><th>Available</th><th></th></tr>
+            </thead>
+            <tbody id="booksBody"></tbody>
+          </table>
+          <p class="empty" id="booksEmpty">No books yet. Add one to build your catalog.</p>
+        </div>
+      </section>
+
+      <!-- Members -->
+      <section id="view-members" class="view">
+        <div class="view-header">
+          <button class="primary-btn" id="addMemberBtn">+ Add Member</button>
+        </div>
+        <div class="panel">
+          <table class="data-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Phone</th><th>Books Held</th><th></th></tr>
+            </thead>
+            <tbody id="membersBody"></tbody>
+          </table>
+          <p class="empty" id="membersEmpty">No members yet. Register one to issue books.</p>
+        </div>
+      </section>
+
+      <!-- Loans -->
+      <section id="view-loans" class="view">
+        <div class="view-header">
+          <button class="primary-btn" id="issueBtn">+ Issue Book</button>
+        </div>
+        <div class="panel">
+          <table class="data-table">
+            <thead>
+              <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th><th>Fine</th><th></th></tr>
+            </thead>
+            <tbody id="loansBody"></tbody>
+          </table>
+          <p class="empty" id="loansEmpty">No loans yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="close-btn" id="modalClose">✕</button>
+      </div>
+      <form id="modalForm" class="modal-body"></form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
